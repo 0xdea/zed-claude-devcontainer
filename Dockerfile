@@ -2,7 +2,7 @@
 # Based on Microsoft devcontainer image for better devcontainer integration
 # uv from Docker Hub rather than ghcr.io (same images and digests): Docker Hub gives Renovate
 # release dates, so its 10-day minimum release age applies, while ghcr.io updates would wait forever
-FROM astral/uv:0.13.10@sha256:a3ea1357342c1a4bf9a0c53a3deb1b55379aefa037338d8113d5771efa01774f AS uv
+FROM astral/uv:0.13.13@sha256:b22461f453ec935bce4a4c3f81f6a0b108868936a28d19ba268187a561bb27af AS uv
 FROM mcr.microsoft.com/devcontainers/base:ubuntu24.04@sha256:88171bb581e19bbb45db77a16a3a5475e2f9ddce025b044c2e5a69a6a1e24fa1
 
 ARG TZ
@@ -86,7 +86,7 @@ RUN ARCH=$(dpkg --print-architecture) && \
 
 # Install Neovim from GitHub releases (apt's 0.9.x is too old for current lazy.nvim)
 # renovate: datasource=github-releases depName=neovim/neovim
-ARG NEOVIM_VERSION=0.12.6
+ARG NEOVIM_VERSION=0.12.7
 RUN ARCH=$(dpkg --print-architecture) && \
   case "${ARCH}" in \
     amd64) NVIM_ARCH="x86_64" ;; \
