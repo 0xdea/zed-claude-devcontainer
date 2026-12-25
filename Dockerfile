@@ -2,7 +2,7 @@
 # Based on Microsoft devcontainer image for better devcontainer integration
 # uv from Docker Hub rather than ghcr.io (same images and digests): Docker Hub gives Renovate
 # release dates, so its 10-day minimum release age applies, while ghcr.io updates would wait forever
-FROM astral/uv:0.13.13@sha256:b22461f453ec935bce4a4c3f81f6a0b108868936a28d19ba268187a561bb27af AS uv
+FROM astral/uv:0.13.15@sha256:9e1afff0fa28872489c48436636abdb8b81f1a7cb4ad2052e73cb28b834f0027 AS uv
 FROM mcr.microsoft.com/devcontainers/base:ubuntu24.04@sha256:88171bb581e19bbb45db77a16a3a5475e2f9ddce025b044c2e5a69a6a1e24fa1
 
 ARG TZ
@@ -75,7 +75,7 @@ COPY --from=uv /uv /usr/local/bin/uv
 
 # Install fzf from GitHub releases (newer than apt, includes built-in shell integration)
 # renovate: datasource=github-releases depName=junegunn/fzf
-ARG FZF_VERSION=0.75.0
+ARG FZF_VERSION=0.76.0
 RUN ARCH=$(dpkg --print-architecture) && \
   case "${ARCH}" in \
     amd64) FZF_ARCH="linux_amd64" ;; \
@@ -86,7 +86,7 @@ RUN ARCH=$(dpkg --print-architecture) && \
 
 # Install Neovim from GitHub releases (apt's 0.9.x is too old for current lazy.nvim)
 # renovate: datasource=github-releases depName=neovim/neovim
-ARG NEOVIM_VERSION=0.12.7
+ARG NEOVIM_VERSION=0.13.0
 RUN ARCH=$(dpkg --print-architecture) && \
   case "${ARCH}" in \
     amd64) NVIM_ARCH="x86_64" ;; \
@@ -190,7 +190,7 @@ ENV PATH="$CARGO_HOME/bin:$PATH"
 # back to compiling from crates.io (no QuickInstall third-party builds or statistics,
 # and no GitHub token lookup)
 # renovate: datasource=github-releases depName=cargo-bins/cargo-binstall
-ARG CARGO_BINSTALL_VERSION=1.29.0
+ARG CARGO_BINSTALL_VERSION=1.30.0
 RUN curl -fsSL "https://github.com/cargo-bins/cargo-binstall/releases/download/v${CARGO_BINSTALL_VERSION}/cargo-binstall-$(uname -m)-unknown-linux-musl.tgz" | \
     tar -xz -C "$CARGO_HOME/bin" && \
   cargo binstall -y --locked --strategies crate-meta-data,compile --disable-telemetry --no-discover-github-token \
